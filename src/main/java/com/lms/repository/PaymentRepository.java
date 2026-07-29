@@ -9,7 +9,7 @@ public interface PaymentRepository extends JpaRepository<Payment, Long>{
 	
 	Payment findByOrderId(String id);
 	
-	@Query("select sum(p.amount) from Payment p")
+	@Query("select sum(p.amount) from Payment p where p.paymentStatus = com.lms.entities.PaymentStatus.SUCCESS")
 	Long sumByAmount();
 	
 }
